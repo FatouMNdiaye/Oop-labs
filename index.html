@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+  </head>
+  <body>
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="login-tabs" role="tablist" aria-label="Authentication">
+          <button id="tab-signin" type="button" class="login-tab active" role="tab" aria-selected="true">Sign in</button>
+          <button id="tab-signup" type="button" class="login-tab" role="tab" aria-selected="false">Sign up</button>
+        </div>
+
+        <h1 id="auth-heading">Sign in</h1>
+        <p id="auth-subtitle" class="login-subtitle">Kanban Board — Sign in as Project Manager or Team Member</p>
+
+        <form id="login-form" class="login-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="login-username" autocomplete="username" placeholder="e.g. manager or awa" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password" />
+          </label>
+          <p id="login-error" role="alert" class="login-error"></p>
+          <button type="submit" class="primary login-submit">Sign in</button>
+        </form>
+
+        <form id="signup-form" class="login-form" hidden>
+          <label class="field">
+            <span>Full name</span>
+            <input id="signup-name" autocomplete="name" placeholder="e.g. Aminata Diallo" />
+          </label>
+          <label class="field">
+            <span>Username</span>
+            <input id="signup-username" autocomplete="username" placeholder="e.g. aminata" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 4 characters" />
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="signup-role">
+              <option value="member">Team Member</option>
+              <option value="manager">Project Manager</option>
+            </select>
+          </label>
+          <p id="signup-error" role="alert" class="login-error"></p>
+          <button type="submit" class="primary login-submit">Create account</button>
+        </form>
+
+        <div id="login-demo" class="login-demo">
+          <p class="login-demo-title">Demo accounts (password: <code>1234</code>) — click to fill:</p>
+          <div id="login-accounts" class="login-accounts"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <header class="top">
+        <div class="brand">
+          <h1>Kanban Board</h1>
+          <p id="board-name" class="board-name"></p>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <span class="control-label">Acting as</span>
+            <div id="role-switcher" class="segmented" role="group" aria-label="Acting as"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">History</span>
+            <div id="history-bar" class="segmented"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Account</span>
+            <button id="logout-btn" type="button" class="logout-btn">Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="actor-summary" class="actor-summary"></div>
+
+      <section class="panel">
+        <form id="task-form" class="task-form">
+          <label class="field">
+            <span>Kind</span>
+            <select id="task-kind"></select>
+          </label>
+          <label class="field grow">
+            <span>New task</span>
+            <input id="task-title" placeholder="What has to be done?" />
+          </label>
+          <button type="submit" class="primary">Create task</button>
+        </form>
+      </section>
+
+      <p id="message" role="status" class="message"></p>
+      <div id="summary" class="summary"></div>
+      <main id="board" class="board"></main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
